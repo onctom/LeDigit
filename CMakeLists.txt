@@ -50,7 +50,7 @@ find_package(Threads REQUIRED)
 file(GLOB LEDIGIT_AMY_SOURCES CONFIGURE_DEPENDS
     "${CMAKE_CURRENT_SOURCE_DIR}/third_party/amy/src/*.c")
 
-add_library(LeDigitAmy STATIC ${LEDIGIT_AMY_SOURCES})
+add_library(LeDigitAmy STATIC ${LEDIGIT_AMY_SOURCES} Source/AmyHostMidi.c)
 set_target_properties(LeDigitAmy PROPERTIES
     POSITION_INDEPENDENT_CODE ON
     C_STANDARD 11
@@ -60,7 +60,8 @@ target_compile_definitions(LeDigitAmy PUBLIC
     AMY_SAMPLE_RATE=48000
     BLOCK_SIZE_BITS=8
     AMY_WAVETABLE
-    AMY_NO_MINIAUDIO)
+    AMY_NO_MINIAUDIO
+    AMY_HOST_MIDI=1)
 if(MSVC)
     target_compile_options(LeDigitAmy PRIVATE /W0)
 else()

@@ -408,7 +408,7 @@ JUCE is cached between runs under `build/<preset>/_deps/juce-src`. Each job uplo
 
 ## Notes on the build
 
-- AMY is compiled as the static library `LeDigitAmy` with `AMY_SAMPLE_RATE=48000`, `BLOCK_SIZE_BITS=8`, `AMY_WAVETABLE` and `AMY_NO_MINIAUDIO`, and is linked with the platform thread and math libraries. AMY warnings are disabled for that target only.
+- AMY is compiled as the static library `LeDigitAmy` with `AMY_SAMPLE_RATE=48000`, `BLOCK_SIZE_BITS=8`, `AMY_WAVETABLE`, `AMY_NO_MINIAUDIO` and `AMY_HOST_MIDI=1`, and is linked with the platform thread and math libraries. AMY warnings are disabled for that target only. AMY itself is portable C and builds natively for Apple Silicon (`arm64`) and universals; because JUCE owns MIDI input/output, `Source/AmyHostMidi.c` supplies the no-op `run_midi`, `stop_midi` and `midi_out` hooks that AMY's platform code expects. This avoids the missing `_run_midi`/`_stop_midi` link errors that AMY's unconfigured macOS path produces.
 - `LeDigitAssets` embeds the oncTom logo and the Barlow Condensed typefaces with `juce_add_binary_data`.
 - The VST3 target sets `JUCE_VST3_CAN_REPLACE_VST2=0`, `JUCE_WEB_BROWSER=0`, `JUCE_USE_CURL=0` and `JUCE_REPORT_APP_USAGE=0`.
 - JUCE fetches or uses version 9.0.7. See [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md) for its licence terms and for the AMY and font licences.
